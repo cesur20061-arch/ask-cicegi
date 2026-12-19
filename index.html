@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The language of love</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #050205;
+      overflow: hidden;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+    /* Subtle minimal hint that fades out gently */
+    #hint {
+      position: fixed;
+      bottom: 18px;
+      right: 22px;
+      color: rgba(252, 214, 223, 0.38);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      pointer-events: none;
+      user-select: none;
+      transition: opacity 0.6s ease;
+    }
+    #loading {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #050205;
+      color: rgba(252, 214, 223, 0.6);
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      z-index: 10;
+      transition: opacity 0.8s ease;
+    }
+    #loading.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+
+  <!-- Three.js r169 & GSAP via ES Module Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/",
+        "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="loading">Gathering languages of love…</div>
+  <div id="hint">R · Replay &nbsp;|&nbsp; Drag · Orbit &nbsp;|&nbsp; Scroll · Zoom</div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { Reflector } from 'three/addons/objects/Reflector.js';
+    import gsap from 'gsap';
+
+    // -------------------------------------------------------------------------
+    // 1. MULTI-SCRIPT "I LOVE YOU" LANGUAGE DATA
+    // -------------------------------------------------------------------------
+    const LANGUAGES = [
+      { lang: "English", text: "I Love You", font: "latin" },
+      { lang: "Turkish", text: "Seni seviyorum", font: "latin" },
+      { lang: "Hindi", text: "मैं तुमसे प्यार करता हूँ", font: "devanagari" },
+      { lang: "Bengali", text: "আমি তোমাকে ভালোবাসি", font: "bengali" },
+      { lang: "French", text: "Je t'aime", font: "latin" },
+      { lang: "Spanish", text: "Te amo", font: "latin" },
+      { lang: "Portuguese", text: "Eu te amo", font: "latin" },
+      { lang: "Italian", text: "Ti amo", font: "latin" },
+      { lang: "German", text: "Ich liebe dich", font: "latin" },
+      { lang: "Japanese", text: "愛してる", font: "jp" },
+      { lang: "Korean", text: "사랑해", font: "kr" },
+      { lang: "Chinese (Simplified)", text: "我爱你", font: "sc" },
+      { lang: "Chinese (Traditional)", text: "我愛你", font: "tc" },
+      { lang: "Arabic", text: "أحبك", font: "arabic", rtl: true },
+      { lang: "Persian", text: "دوستت دارم", font: "arabic", rtl: true },
+      { lang: "Urdu", text: "میں تم سے محبت کرتا ہوں", font: "urdu", rtl: true },
+      { lang: "Hebrew", text: "אני אוהב אותך", font: "hebrew", rtl: true },
+      { lang: "Russian", text: "Я тебя люблю", font: "latin" },
+      { lang: "Ukrainian", text: "Я тебе кохаю", font: "latin" },
+      { lang: "Greek", text: "Σ' αγαπώ", font: "greek" },
+      { lang: "Thai", text: "ฉันรักคุณ", font: "thai" },
+      { lang: "Dutch", text: "Ik hou van jou", font: "latin" },
+      { lang: "Indonesian", text: "Aku cinta kamu", font: "latin" },
+      { lang: "Malay", text: "Saya cintakan awak", font: "latin" },
+      { lang: "Vietnamese", text: "Anh yêu em", font: "latin" },
+      { lang: "Filipino", text: "Mahal kita", font: "latin" },
+      { lang: "Azerbaijani", text: "Səni sevirəm", font: "latin" },
+      { lang: "Kazakh", text: "Мен сені сүйемін", font: "latin" },
+      { lang: "Uzbek", text: "Men seni sevaman", font: "latin" },
+      { lang: "Turkmen", text: "Men seni söýýärin", font: "latin" },
+      { lang: "Kyrgyz", text: "Мен сени сүйөм", font: "latin" },
+      { lang: "Tatar", text: "Мин сине яратам", font: "latin" },
+      { lang: "Tajik", text: "Ман туро дӯст медорам", font: "latin" },
+      { lang: "Mongolian", text: "Би чамд хайртай", font: "latin" },
+      { lang: "Kurdish", text: "Ez ji te hez dikim", font: "latin" },
+      { lang: "Polish", text: "Kocham cię", font: "latin" },
+      { lang: "Czech", text: "Miluji tě", font: "latin" },
+      { lang: "Slovak", text: "Ľúbim ťa", font: "latin" },
+      { lang: "Hungarian", text: "Szeretlek", font: "latin" },
+      { lang: "Romanian", text: "Te iubesc", font: "latin" },
+      { lang: "Bulgarian", text: "Обичам те", font: "latin" },
+      { lang: "Serbian", text: "Волим те", font: "latin" },
+      { lang: "Croatian", text: "Volim te", font: "latin" },
+      { lang: "Slovenian", text: "Ljubim te", font: "latin" },
+      { lang: "Macedonian", text: "Те сакам", font: "latin" },
+      { lang: "Albanian", text: "Të dua", font: "latin" },
+      { lang: "Swedish", text: "Jag älskar dig", font: "latin" },
+      { lang: "Norwegian", text: "Jeg elsker deg", font: "latin" },
+      { lang: "Danish", text: "Jeg elsker dig", font: "latin" },
+      { lang: "Finnish", text: "Minä rakastan sinua", font: "latin" },
+      { lang: "Icelandic", text: "Ég elska þig", font: "latin" },
+      { lang: "Estonian", text: "Ma armastan sind", font: "latin" },
+      { lang: "Latvian", text: "Es tevi mīlu", font: "latin" },
+      { lang: "Lithuanian", text: "Aš tave myliu", font: "latin" },
+      { lang: "Irish", text: "Tá grá agam duit", font: "latin" },
+      { lang: "Welsh", text: "Rwy'n dy garu di", font: "latin" },
+      { lang: "Scottish Gaelic", text: "Tha gaol agam ort", font: "latin" },
+      { lang: "Catalan", text: "T'estimo", font: "latin" },
+      { lang: "Basque", text: "Maite zaitut", font: "latin" },
+      { lang: "Galician", text: "Quérote", font: "latin" },
+      { lang: "Maltese", text: "Inħobbok", font: "latin" },
+      { lang: "Afrikaans", text: "Ek het jou lief", font: "latin" },
+      { lang: "Swahili", text: "Nakupenda", font: "latin" },
+      { lang: "Zulu", text: "Ngiyakuthanda", font: "latin" },
+      { lang: "Xhosa", text: "Ndiyakuthanda", font: "latin" },
+      { lang: "Yoruba", text: "Mo nifẹ rẹ", font: "latin" },
+      { lang: "Hausa", text: "Ina son ka", font: "latin" },
+      { lang: "Somali", text: "Waan ku jeclahay", font: "latin" },
+      { lang: "Malagasy", text: "Tiako ianao", font:
