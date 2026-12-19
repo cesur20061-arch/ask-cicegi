@@ -42,7 +42,7 @@
       padding: 24px;
       text-align: center;
       background: #050205;
-      color: rgba(252, 214, 223, 0.8);
+      color: rgba(252, 214, 223, 0.85);
       font-size: 13px;
       letter-spacing: 0.08em;
       z-index: 10;
@@ -79,603 +79,111 @@
       statusEl.classList.remove('hidden');
       statusEl.textContent = msg;
     };
-
-    window.addEventListener('error', (e) => {
-      showError('Çalışma hatası: ' + (e.message || 'Bilinmeyen hata'));
-    });
-    window.addEventListener('unhandledrejection', (e) => {
-      showError('Yükleme hatası: ' + (e.reason?.message || e.reason || 'Bilinmeyen hata'));
-    });
+    window.addEventListener('error', (e) => showError('Hata: ' + (e.message || 'Bilinmeyen hata')));
+    window.addEventListener('unhandledrejection', (e) => showError('Yükleme hatası: ' + (e.reason?.message || e.reason || '')));
 
     const LANGUAGES = [
-      { lang: "English", text: "I Love You", rtl: false },
-      { lang: "Turkish", text: "Seni seviyorum", rtl: false },
-      { lang: "Hindi", text: "मैं तुमसे प्यार करता हूँ", rtl: false },
-      { lang: "Bengali", text: "আমি তোমাকে ভালোবাসি", rtl: false },
-      { lang: "French", text: "Je t'aime", rtl: false },
-      { lang: "Spanish", text: "Te amo", rtl: false },
-      { lang: "Portuguese", text: "Eu te amo", rtl: false },
-      { lang: "Italian", text: "Ti amo", rtl: false },
-      { lang: "German", text: "Ich liebe dich", rtl: false },
-      { lang: "Japanese", text: "愛してる", rtl: false },
-      { lang: "Korean", text: "사랑해", rtl: false },
-      { lang: "Chinese", text: "我爱你", rtl: false },
-      { lang: "Arabic", text: "أحبك", rtl: true },
-      { lang: "Persian", text: "دوستت دارم", rtl: true },
-      { lang: "Hebrew", text: "אני אוהב אותך", rtl: true },
-      { lang: "Russian", text: "Я тебя люблю", rtl: false },
-      { lang: "Greek", text: "Σ' αγαπώ", rtl: false },
-      { lang: "Thai", text: "ฉันรักคุณ", rtl: false },
-      { lang: "Azerbaijani", text: "Səni sevirəm", rtl: false },
-      { lang: "Polish", text: "Kocham cię", rtl: false },
-      { lang: "Swedish", text: "Jag älskar dig", rtl: false },
-      { lang: "Swahili", text: "Nakupenda", rtl: false }
+      { lang: "English", text: "I Love You", font: "latin" },
+      { lang: "Turkish", text: "Seni seviyorum", font: "latin" },
+      { lang: "Hindi", text: "मैं तुमसे प्यार करता हूँ", font: "devanagari" },
+      { lang: "Bengali", text: "আমি তোমাকে ভালোবাসি", font: "bengali" },
+      { lang: "French", text: "Je t'aime", font: "latin" },
+      { lang: "Spanish", text: "Te amo", font: "latin" },
+      { lang: "Portuguese", text: "Eu te amo", font: "latin" },
+      { lang: "Italian", text: "Ti amo", font: "latin" },
+      { lang: "German", text: "Ich liebe dich", font: "latin" },
+      { lang: "Japanese", text: "愛してる", font: "jp" },
+      { lang: "Korean", text: "사랑해", font: "kr" },
+      { lang: "Chinese (Simplified)", text: "我爱你", font: "sc" },
+      { lang: "Chinese (Traditional)", text: "我愛你", font: "tc" },
+      { lang: "Arabic", text: "أحبك", font: "arabic", rtl: true },
+      { lang: "Russian", text: "Я тебя люблю", font: "latin" },
+      { lang: "Thai", text: "ฉันรักคุณ", font: "thai" },
+      { lang: "Greek", text: "Σ' αγαπώ", font: "greek" },
+      { lang: "Dutch", text: "Ik hou van jou", font: "latin" },
+      { lang: "Indonesian", text: "Aku cinta kamu", font: "latin" },
+      { lang: "Marathi", text: "मी तुझ्यावर प्रेम करतो", font: "devanagari" },
+      { lang: "Nepali", text: "म तिमीलाई माया गर्छु", font: "devanagari" },
+      { lang: "Urdu", text: "میں تم سے محبت کرتا ہوں", font: "urdu", rtl: true },
+      { lang: "Persian", text: "دوستت دارم", font: "arabic", rtl: true },
+      { lang: "Hebrew", text: "אני אוהב אותך", font: "hebrew", rtl: true },
+      { lang: "Khmer", text: "ខ្ញុំស្រលាញ់អ្នក", font: "khmer" },
+      { lang: "Ukrainian", text: "Я тебе кохаю", font: "latin" },
+      { lang: "Kazakh", text: "Мен сені сүйемін", font: "latin" },
+      { lang: "Mongolian", text: "Би чамд хайртай", font: "latin" },
+      { lang: "Vietnamese", text: "Anh yêu em", font: "latin" },
+      { lang: "Filipino", text: "Mahal kita", font: "latin" },
+      { lang: "Malay", text: "Saya cintakan awak", font: "latin" },
+      { lang: "Swahili", text: "Nakupenda", font: "latin" },
+      { lang: "Zulu", text: "Ngiyakuthanda", font: "latin" },
+      { lang: "Polish", text: "Kocham cię", font: "latin" },
+      { lang: "Czech", text: "Miluji tě", font: "latin" },
+      { lang: "Hungarian", text: "Szeretlek", font: "latin" },
+      { lang: "Romanian", text: "Te iubesc", font: "latin" },
+      { lang: "Swedish", text: "Jag älskar dig", font: "latin" },
+      { lang: "Norwegian", text: "Jeg elsker deg", font: "latin" },
+      { lang: "Danish", text: "Jeg elsker dig", font: "latin" },
+      { lang: "Finnish", text: "Minä rakastan sinua", font: "latin" },
+      { lang: "Icelandic", text: "Ég elska þig", font: "latin" },
+      { lang: "Irish", text: "Tá grá agam duit", font: "latin" },
+      { lang: "Welsh", text: "Rwy'n dy garu di", font: "latin" },
+      { lang: "Catalan", text: "T'estimo", font: "latin" },
+      { lang: "Hawaiian", text: "Aloha au iā 'oe", font: "latin" },
+      { lang: "Māori", text: "Kei te aroha au ki a koe", font: "latin" },
+      { lang: "Esperanto", text: "Mi amas vin", font: "latin" },
+      { lang: "Sanskrit", text: "अहं त्वयि स्निह्यामि", font: "devanagari" },
+      { lang: "Assamese", text: "মই তোমাক ভাল পাওঁ", font: "bengali" },
+      { lang: "Korean (formal)", text: "사랑합니다", font: "kr" },
+      { lang: "Lao", text: "ຂ້ອຍຮັກເຈົ້າ", font: "lao" },
+      { lang: "Yiddish", text: "איך האב דיך ליב", font: "hebrew", rtl: true },
+      { lang: "Afrikaans", text: "Ek het jou lief", font: "latin" },
+      { lang: "Albanian", text: "Të dua", font: "latin" },
+      { lang: "Basque", text: "Maite zaitut", font: "latin" },
+      { lang: "Belarusian", text: "Я цябе кахаю", font: "latin" },
+      { lang: "Bulgarian", text: "Обичам те", font: "latin" },
+      { lang: "Croatian", text: "Volim te", font: "latin" },
+      { lang: "Serbian", text: "Волим те", font: "latin" },
+      { lang: "Macedonian", text: "Те сакам", font: "latin" },
+      { lang: "Slovak", text: "Ľúbim ťa", font: "latin" },
+      { lang: "Slovenian", text: "Ljubim te", font: "latin" },
+      { lang: "Estonian", text: "Ma armastan sind", font: "latin" },
+      { lang: "Latvian", text: "Es tevi mīlu", font: "latin" },
+      { lang: "Lithuanian", text: "Aš tave myliu", font: "latin" },
+      { lang: "Galician", text: "Quérote", font: "latin" },
+      { lang: "Maltese", text: "Inħobbok", font: "latin" },
+      { lang: "Scottish Gaelic", text: "Tha gaol agam ort", font: "latin" },
+      { lang: "Yoruba", text: "Mo nifẹ rẹ", font: "latin" },
+      { lang: "Igbo", text: "A hụrụ m gị n'anya", font: "latin" },
+      { lang: "Hausa", text: "Ina son ka", font: "latin" },
+      { lang: "Somali", text: "Waan ku jeclahay", font: "latin" },
+      { lang: "Malagasy", text: "Tiako ianao", font: "latin" },
+      { lang: "Azerbaijani", text: "Səni sevirəm", font: "latin" },
+      { lang: "Uzbek", text: "Men seni sevaman", font: "latin" },
+      { lang: "Turkmen", text: "Men seni söýýärin", font: "latin" },
+      { lang: "Kurdish", text: "Ez ji te hez dikim", font: "latin" },
+      { lang: "Javanese", text: "Aku tresna marang kowe", font: "latin" },
+      { lang: "Haitian Creole", text: "Mwen renmen ou", font: "latin" },
+      { lang: "Quechua", text: "Munakuyki", font: "latin" },
+      { lang: "Guarani", text: "Rohayhu", font: "latin" }
     ];
 
-    const FALLBACK_FONT = '"Georgia", "Noto Sans", "Segoe UI", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif';
+    const FALLBACK = '"Georgia", "Cormorant Garamond", "Nirmala UI", "Noto Sans", "Segoe UI", "Yu Gothic", "Malgun Gothic", "Microsoft YaHei", "Leelawadee UI", serif';
 
     function buildAtlas(phrases) {
-      const FONT_PX = 72;
-      const CELL = 108;
+      const FONT_PX = 80;
+      const CELL = 112;
       const PAD = 14;
-      const ATLAS_W = 2048;
+      const ATLAS_W = 4096;
+      const SIZE = { latin: 1.16, greek: 1.05, urdu: 0.78, jp: 0.95, kr: 0.95, sc: 0.95, tc: 0.95, arabic: 1.08, hebrew: 1.04 };
 
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d');
 
       const measured = phrases.map((p) => {
-        let px = FONT_PX;
+        let px = FONT_PX * (SIZE[p.font] || 1);
         let m = ctx.measureText(p.text);
-        for (let i = 0; i < 5; i++) {
-          ctx.font = `600 ${px}px ${FALLBACK_FONT}`;
+        for (let i = 0; i < 6; i++) {
+          ctx.font = `600 ${px}px ${FALLBACK}`;
           ctx.direction = p.rtl ? 'rtl' : 'ltr';
           m = ctx.measureText(p.text);
-          const asc = Number.isFinite(m.actualBoundingBoxAscent) ? m.actualBoundingBoxAscent : px * 0.75;
-          const desc = Number.isFinite(m.actualBoundingBoxDescent) ? m.actualBoundingBoxDescent : px * 0.25;
-          const ink = Math.max(1, asc + desc);
-          if (ink <= CELL - PAD * 1.5) break;
-          px *= (CELL - PAD * 1.5) / ink;
-        }
-        const leftBox = Number.isFinite(m.actualBoundingBoxLeft) ? Math.abs(m.actualBoundingBoxLeft) : 0;
-        const rightBox = Number.isFinite(m.actualBoundingBoxRight) ? Math.abs(m.actualBoundingBoxRight) : (m.width || 120);
-        const inkW = Math.ceil(leftBox + rightBox || m.width || 120);
-        return { ...p, px, w: Math.max(64, Math.min(ATLAS_W - 8, inkW + PAD * 2)) };
-      });
-
-      let x = 0, y = 0;
-      for (const e of measured) {
-        if (x + e.w > ATLAS_W) {
-          x = 0;
-          y += CELL;
-        }
-        e.x = x;
-        e.y = y;
-        x += e.w;
-      }
-
-      const H = THREE.MathUtils.ceilPowerOfTwo(Math.max(CELL * 2, y + CELL));
-      canvas.width = ATLAS_W;
-      canvas.height = H;
-      ctx.clearRect(0, 0, ATLAS_W, H);
-      ctx.fillStyle = '#ffffff';
-      ctx.textBaseline = 'alphabetic';
-
-      const entries = measured.map((e, i) => {
-        ctx.font = `600 ${e.px}px ${FALLBACK_FONT}`;
-        ctx.direction = e.rtl ? 'rtl' : 'ltr';
-        ctx.textAlign = 'left';
-        const m = ctx.measureText(e.text);
-        const asc = Number.isFinite(m.actualBoundingBoxAscent) ? m.actualBoundingBoxAscent : e.px * 0.72;
-        const desc = Number.isFinite(m.actualBoundingBoxDescent) ? m.actualBoundingBoxDescent : e.px * 0.22;
-        const left = e.x + PAD + (Number.isFinite(m.actualBoundingBoxLeft) ? Math.max(0, m.actualBoundingBoxLeft) : 0);
-        const base = e.y + CELL / 2 + (asc - desc) / 2;
-        ctx.fillText(e.text, left, base);
-        return {
-          id: i,
-          lang: e.lang,
-          text: e.text,
-          aspect: Math.max(0.4, e.w / CELL),
-          uv: [e.x / ATLAS_W, 1 - (e.y + CELL) / H, (e.x + e.w) / ATLAS_W, 1 - e.y / H]
-        };
-      });
-
-      const texture = new THREE.CanvasTexture(canvas);
-      texture.generateMipmaps = true;
-      texture.minFilter = THREE.LinearMipmapLinearFilter;
-      texture.magFilter = THREE.LinearFilter;
-      texture.needsUpdate = true;
-      return { texture, entries, canvas };
-    }
-
-    const v3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
-    const COMP = { STEM: 0, LEAF: 1, CENTRE: 2, PETAL: 3, SEPAL: 4 };
-    const DEG = Math.PI / 180;
-    const GOLDEN = 137.50776 * DEG;
-    const clamp = THREE.MathUtils.clamp;
-    const smooth = THREE.MathUtils.smoothstep;
-
-    function rng32(seed) {
-      let a = seed >>> 0;
-      return () => {
-        a = (a + 0x6d2b79f5) | 0;
-        let t = Math.imul(a ^ (a >>> 15), 1 | a);
-        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-      };
-    }
-
-    class Picker {
-      constructor(entries, rnd) {
-        this.entries = entries;
-        this.rnd = rnd;
-        this.bag = [];
-      }
-      refill() {
-        const b = this.entries.slice();
-        for (let i = b.length - 1; i > 0; i--) {
-          const j = Math.floor(this.rnd() * (i + 1));
-          [b[i], b[j]] = [b[j], b[i]];
-        }
-        this.bag.push(...b);
-      }
-      next() {
-        if (this.bag.length < 4) this.refill();
-        return this.bag.pop();
-      }
-    }
-
-    const lerpColor = (stops, t) => {
-      t = clamp(t, 0, 1);
-      for (let i = 1; i < stops.length; i++) {
-        if (t <= stops[i][0]) {
-          const [t0, c0] = stops[i - 1], [t1, c1] = stops[i];
-          return new THREE.Color(c0).lerp(new THREE.Color(c1), (t - t0) / (t1 - t0));
-        }
-      }
-      return new THREE.Color(stops[stops.length - 1][1]);
-    };
-
-    const EPS = 1e-3;
-    function pushWord(ctx, { S, line, ta, tb, h, ph, decorate }) {
-      const tc = (ta + tb) / 2;
-      const [ac, bc] = line(tc);
-      const poses = [0, 1].map((pose) => {
-        const Pa = S(...line(ta), pose);
-        const Pb = S(...line(tb), pose);
-        const P = S(ac, bc, pose);
-        const Su = S(ac + EPS, bc, pose).sub(S(ac - EPS, bc, pose)).multiplyScalar(1 / (2 * EPS));
-        const Sv = S(ac, bc + EPS, pose).sub(S(ac, bc - EPS, pose)).multiplyScalar(1 / (2 * EPS));
-        const T = Pb.clone().sub(Pa).normalize();
-        if (!isFinite(T.x) || T.lengthSq() < 0.5) T.set(1, 0, 0);
-        const N = Su.clone().cross(Sv);
-        if (N.lengthSq() < 1e-14) N.set(0, 0, 1);
-        N.normalize().addScaledVector(T, -N.dot(T)).normalize();
-        return { P, T, N, len: Math.max(0.03, Pa.distanceTo(Pb)) };
-      });
-      const w = { pose: poses, h, ph, tc, ab: [ac, bc] };
-      decorate(w);
-      ctx.out.push(w);
-    }
-
-    function layLine(ctx, { S, line, next, t0, t1, fill = 1.3, minH = 0.014, maxH = 0.16, gap = 0.18, hScale = () => 1, decorate }) {
-      const { picker, rnd } = ctx;
-      const at = (t, pose = 1) => S(...line(t), pose);
-      const speed = (t) => at(t).distanceTo(at(t + EPS)) / EPS;
-      const heightAt = (t) => {
-        if (!next) return hScale(t);
-        const P = at(t);
-        const T = at(t + EPS).sub(at(t - EPS)).normalize();
-        const d = S(...next(t), 1).sub(P);
-        d.addScaledVector(T, -d.dot(T));
-        return clamp(d.length() * fill * hScale(t), minH, maxH);
-      };
-      let t = t0 + rnd() * 0.04 * (t1 - t0);
-      let guard = 0;
-      while (t < t1 && guard++ < 220) {
-        const sp = speed(t);
-        if (!isFinite(sp) || sp < 1e-5) break;
-        const h = heightAt(t) * (0.85 + rnd() * 0.25);
-        const ph = picker.next();
-        const len = ph.aspect * h;
-        const dt = len / sp;
-        if (!isFinite(dt) || dt <= 0 || t + dt > t1) break;
-        pushWord(ctx, { S, line, ta: t, tb: t + dt, h, ph, decorate });
-        t += dt + (gap * h) / sp;
-      }
-    }
-
-    function pack(words, rnd) {
-      const n = words.length;
-      const A = (k) => new Float32Array(n * k);
-      const at = {
-        iPos0: A(3), iPos1: A(3), iTan0: A(3), iTan1: A(3),
-        iNrm0: A(3), iNrm1: A(3), iHinge: A(3),
-        iUV: A(4), iShape: A(4), iFrom: A(4), iColor: A(4), iMeta: A(4)
-      };
-      words.forEach((w, i) => {
-        at.iUV.set(w.ph.uv, i * 4);
-        const [p0, p1] = w.pose;
-        p0.P.toArray(at.iPos0, i * 3); p1.P.toArray(at.iPos1, i * 3);
-        p0.T.toArray(at.iTan0, i * 3); p1.T.toArray(at.iTan1, i * 3);
-        p0.N.toArray(at.iNrm0, i * 3); p1.N.toArray(at.iNrm1, i * 3);
-        w.hinge.toArray(at.iHinge, i * 3);
-        at.iShape.set([p1.len, w.h, 0, 0], i * 4);
-        const a = rnd() * Math.PI * 2;
-        const el = (rnd() - 0.35) * 1.1;
-        const rad = 1.4 + rnd() * 2.8;
-        at.iFrom.set([
-          Math.cos(a) * Math.cos(el) * rad,
-          Math.sin(el) * rad,
-          Math.sin(a) * Math.cos(el) * rad,
-          w.delay
-        ], i * 4);
-        at.iColor.set([w.color.r, w.color.g, w.color.b, rnd()], i * 4);
-        at.iMeta.set([w.comp, w.open ?? 0, w.sway ?? 0, w.aux ?? 0], i * 4);
-      });
-      return at;
-    }
-
-    const PAL = {
-      petal: [[0, '#3f0619'], [0.25, '#8c1242'], [0.55, '#d83870'], [0.85, '#f594b1'], [1, '#fcd6df']],
-      innerPetal: [[0, '#4a0626'], [0.5, '#b81d60'], [1, '#f287ac']],
-      edge: [[0, '#f6a9bf'], [1, '#f1cf9f']],
-      centre: [[0, '#fbedc8'], [1, '#e096a8']],
-      stem: [[0, '#0d3524'], [0.6, '#23784e'], [1, '#58ad78']],
-      leaf: [[0, '#13492f'], [0.55, '#349863'], [1, '#a8d8b0']],
-      sepal: [[0, '#164a31'], [1, '#86c196']]
-    };
-
-    const STEM = {
-      P0: v3(0, 0, 0),
-      P1: v3(0.75, 2.2, -0.4),
-      P2: v3(-0.6, 4.25, 0.4),
-      P3: v3(0.05, 6.0, 0.12)
-    };
-
-    function buildFlower(entries, { seed = 11, density = 0.55 } = {}) {
-      const rnd = rng32(seed);
-      const ctx = { rnd, picker: new Picker(entries, rnd), out: [] };
-      const sp = (x) => x / Math.sqrt(density);
-      const stemCurve = new THREE.CubicBezierCurve3(STEM.P0, STEM.P1, STEM.P2, STEM.P3);
-      const headBase = STEM.P3.clone();
-      const axis = STEM.P3.clone().sub(STEM.P2).normalize().lerp(v3(0, 1, 0), 0.55).normalize();
-      const headQ = new THREE.Quaternion().setFromUnitVectors(v3(0, 1, 0), axis);
-      const headM = new THREE.Matrix4().compose(headBase, headQ, v3(1, 1, 1));
-      const toWorld = (p) => p.applyMatrix4(headM);
-      const sway = (P) => clamp(P.y / headBase.y, 0, 1.3);
-
-      const SEG = 160;
-      const normals = [], binormals = [];
-      let Nn = v3(1, 0, 0);
-      for (let i = 0; i <= SEG; i++) {
-        const T = stemCurve.getTangent(i / SEG).normalize();
-        Nn = Nn.clone().addScaledVector(T, -Nn.dot(T)).normalize();
-        normals.push(Nn);
-        binormals.push(T.clone().cross(Nn).normalize());
-      }
-      const stemR = (t) => 0.08 + 0.04 * (1 - t);
-      const stemS = (t, ang) => {
-        const tt = clamp(t, 0, 1);
-        const C = stemCurve.getPoint(tt);
-        const i = Math.round(tt * SEG);
-        const r = stemR(tt);
-        return C.addScaledVector(normals[i], Math.cos(ang) * r)
-                .addScaledVector(binormals[i], Math.sin(ang) * r);
-      };
-
-      for (let s = 0; s < 7; s++) {
-        const a0 = (s / 7) * Math.PI * 2;
-        layLine(ctx, {
-          S: stemS,
-          line: (t) => [t, a0 + 1.5 * Math.PI * 2 * t],
-          next: (t) => [t, a0 + (Math.PI * 2) / 7 + 1.5 * Math.PI * 2 * t],
-          t0: 0.01, t1: 0.99, maxH: 0.14,
-          decorate: (w) => {
-            Object.assign(w, {
-              comp: COMP.STEM,
-              color: lerpColor(PAL.stem, w.tc),
-              delay: w.tc,
-              hinge: w.pose[1].P.clone(),
-              sway: sway(w.pose[1].P)
-            });
-          }
-        });
-      }
-
-      const petalShape = (u) => {
-        const x = 2 * Math.pow(clamp(u, 0, 1), 1.3) - 1;
-        return Math.sqrt(Math.max(0, 1 - Math.pow(Math.abs(x), 2.4)));
-      };
-
-      function petalGuide(P) {
-        const N = 40;
-        const er = v3(Math.cos(P.theta), 0, Math.sin(P.theta));
-        const cl = [0, 1].map((pose) => {
-          const phi = P.phi[pose] * DEG, bend = P.bend[pose] * DEG;
-          const arr = [];
-          let rho = 0, y = 0;
-          for (let k = 0; k <= N; k++) {
-            const a = phi + bend * Math.pow(k / N, 1.5);
-            arr.push([rho, y, a]);
-            rho += (Math.sin(a) * P.L) / N;
-            y += (Math.cos(a) * P.L) / N;
-          }
-          return arr;
-        });
-        const up = v3(0, 1, 0);
-        return (u, v, pose) => {
-          const f = clamp(u, 0, 1) * N;
-          const k = Math.min(N - 1, Math.floor(f));
-          const q = f - k;
-          const A = cl[pose][k], B = cl[pose][k + 1];
-          const rho = P.r0 + A[0] + (B[0] - A[0]) * q;
-          const y = A[1] + (B[1] - A[1]) * q;
-          const a = A[2] + (B[2] - A[2]) * q;
-          const W = P.W * petalShape(u);
-          const s = v * W;
-          const Rw = Math.max(rho, 0.1) / Math.max(P.wrap[pose], 0.05);
-          const al = clamp(s / Rw, -2.6, 2.6);
-          const c = er.clone().multiplyScalar(rho - Rw);
-          const ea = v3(Math.cos(P.theta + al), 0, Math.sin(P.theta + al));
-          const nin = ea.clone().multiplyScalar(-Math.cos(a)).addScaledVector(up, Math.sin(a));
-          const cup = P.cup[pose] * W * v * v * (0.4 + 0.6 * u);
-          return toWorld(c.addScaledVector(ea, Rw).addScaledVector(up, y + P.lift).addScaledVector(nin, cup));
-        };
-      }
-
-      const NP = 48;
-      for (let i = 0; i < NP; i++) {
-        const k = i / (NP - 1);
-        const P = {
-          theta: i * GOLDEN,
-          r0: 0.26 + 0.34 * k,
-          L: 0.55 + 1.85 * Math.pow(k, 0.75),
-          W: 0.36 + 0.96 * Math.pow(k, 0.62),
-          lift: 0.14 * (1 - k) - 0.04,
-          phi: [3 + 16 * k, 8 + 98 * Math.pow(k, 1.25)],
-          bend: [-(8 + 52 * Math.pow(k, 1.2)), 14 + 48 * k],
-          wrap: [1.0, Math.max(0.15, 0.95 - 0.75 * k)],
-          cup: [1.0, 0.9 - 0.45 * k]
-        };
-        const S = petalGuide(P);
-        const hinge = S(0, 0, 1);
-        const K = Math.round(clamp((2 * P.W) / sp(0.14), 4, 14));
-        const palette = k < 0.3 ? PAL.innerPetal : PAL.petal;
-        for (let j = 0; j < K; j++) {
-          const v0 = -1 + ((j + 0.5) * 2) / K;
-          layLine(ctx, {
-            S,
-            line: (t) => [t, v0],
-            next: (t) => [t, v0 + 2 / K],
-            t0: 0.04, t1: 0.98, maxH: 0.15,
-            decorate: (w) => {
-              Object.assign(w, {
-                comp: COMP.PETAL,
-                color: lerpColor(palette, 0.1 + w.tc * 0.8),
-                delay: clamp((1 - k) * 0.65 + w.tc * 0.06, 0, 1),
-                open: clamp((1 - k) * 0.72, 0, 1),
-                hinge,
-                sway: 1
-              });
-            }
-          });
-        }
-      }
-
-      const attributes = pack(ctx.out, rnd);
-      return { attributes, count: ctx.out.length, headBase };
-    }
-
-    const vertexShader = /* glsl */`
-      attribute vec3 iPos0, iPos1, iTan0, iTan1, iNrm0, iNrm1, iHinge;
-      attribute vec4 iUV, iShape, iFrom, iColor, iMeta;
-
-      uniform float uTime, uGrow, uAssemble, uBudScale, uBloom, uSway;
-      uniform vec3 uB0, uB1, uB2, uB3, uHeadBase;
-
-      varying vec2 vUv;
-      varying vec4 vRect;
-      varying vec3 vColor;
-      varying float vVis, vElec;
-      varying vec3 vNeon;
-
-      vec3 bez(float t) {
-        float s = 1.0 - t;
-        return s*s*s*uB0 + 3.0*s*s*t*uB1 + 3.0*s*t*t*uB2 + t*t*t*uB3;
-      }
-
-      void main() {
-        float comp = iMeta.x;
-        float seed = iColor.w;
-        vUv = uv;
-        vRect = iUV;
-        vec2 p = position.xy;
-        float len = iShape.x, h = iShape.y;
-
-        float raw, rate, uo;
-        if (comp < 0.5) {
-          raw = (uGrow * 1.07 - iFrom.w) / 0.08;
-          rate = 1.6;
-          uo = 1.0;
-        } else {
-          raw = (uAssemble - iFrom.w * 0.92) / 0.08;
-          rate = 1.8;
-          uo = smoothstep(0.0, 1.0, clamp((uBloom - iMeta.y) / 0.28, 0.0, 1.0));
-        }
-        float local = clamp(raw, 0.0, 1.0);
-
-        vElec = raw < 1.0 ? 1.0 : exp(-(raw - 1.0) * rate);
-        vNeon = comp < 0.5 ? vec3(0.18, 1.0, 0.42) : mix(vec3(1.0, 0.1, 0.5), vec3(1.0, 0.35, 0.8), seed);
-
-        vec3 d0 = iPos0 - iHinge, d1 = iPos1 - iHinge;
-        vec3 target = iHinge + normalize(mix(d0, d1, uo) + 1e-6) * mix(length(d0), length(d1), uo);
-        vec3 T = normalize(mix(iTan0, iTan1, uo));
-        vec3 N = normalize(mix(iNrm0, iNrm1, uo));
-        N = normalize(N - dot(N, T) * T);
-
-        float scale = 1.0;
-        if (comp > 0.5) {
-          target = bez(uGrow) + uBudScale * (target - uHeadBase);
-          scale = uBudScale;
-        }
-
-        float sw = iMeta.z * uSway * 0.025 * sin(uTime * 0.7 + seed * 6.0);
-        target.x += sw;
-        vec3 B = cross(N, T);
-        vec3 surf = target + T * (p.x * len * scale) + B * (p.y * h * scale);
-
-        float e = 1.0 - pow(1.0 - local, 3.0);
-        vec3 O = target + iFrom.xyz;
-        if (O.y < 0.2) O.y = 0.2 + fract(seed * 13.0);
-        vec3 pos = mix(O, target, e);
-
-        vec3 camRight = vec3(viewMatrix[0][0], viewMatrix[1][0], viewMatrix[2][0]);
-        vec3 camUp = vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1]);
-        float settle = smoothstep(0.5, 1.0, local);
-        vec3 bill = pos + (camRight * p.x * len * scale + camUp * p.y * h * scale) * mix(0.6, 1.0, e);
-        vec3 wp = mix(bill, surf, settle);
-
-        vVis = smoothstep(0.02, 0.45, local);
-        vColor = iColor.rgb;
-        gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0);
-      }
-    `;
-
-    const fragmentShader = /* glsl */`
-      uniform sampler2D uMap;
-      varying vec2 vUv;
-      varying vec4 vRect;
-      varying vec3 vColor;
-      varying float vVis, vElec;
-      varying vec3 vNeon;
-
-      void main() {
-        if (vVis < 0.02) discard;
-        float x = gl_FrontFacing ? vUv.x : 1.0 - vUv.x;
-        vec2 uv = vec2(mix(vRect.x, vRect.z, x), mix(vRect.y, vRect.w, vUv.y));
-        float a = texture2D(uMap, uv).a;
-        if (a < 0.18) discard;
-        vec3 col = mix(vColor * 1.15, vNeon * 1.4, vElec * 0.85);
-        gl_FragColor = vec4(col, vVis * smoothstep(0.18, 0.7, a));
-      }
-    `;
-
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setClearColor('#070306');
-    document.body.appendChild(renderer.domElement);
-
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#070306');
-    scene.fog = new THREE.FogExp2('#070306', 0.025);
-
-    const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.05, 250);
-    camera.position.set(5, 4, 8);
-
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.autoRotate = true;
-    controls.autoRotateSpeed = 0.45;
-    controls.target.set(0, 4.5, 0);
-
-    try {
-      const mirror = new Reflector(new THREE.PlaneGeometry(120, 120), {
-        clipBias: 0.003,
-        textureWidth: 512,
-        textureHeight: 512,
-        color: 0x241620
-      });
-      mirror.rotation.x = -Math.PI / 2;
-      scene.add(mirror);
-    } catch (_) {
-      const floor = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), new THREE.MeshBasicMaterial({ color: '#0c050a' }));
-      floor.rotation.x = -Math.PI / 2;
-      scene.add(floor);
-    }
-
-    const atlas = buildAtlas(LANGUAGES);
-    const isSmall = Math.min(window.innerWidth, window.innerHeight) < 700;
-    const flower = buildFlower(atlas.entries, { seed: 11, density: isSmall ? 0.35 : 0.55 });
-
-    const uniforms = {
-      uTime: { value: 0 },
-      uGrow: { value: 0.08 },
-      uAssemble: { value: 0 },
-      uBudScale: { value: 0.2 },
-      uBloom: { value: 0 },
-      uSway: { value: 0 },
-      uB0: { value: STEM.P0 },
-      uB1: { value: STEM.P1 },
-      uB2: { value: STEM.P2 },
-      uB3: { value: STEM.P3 },
-      uHeadBase: { value: flower.headBase },
-      uMap: { value: atlas.texture }
-    };
-
-    const basePlane = new THREE.PlaneGeometry(1, 1, 2, 1);
-    const instGeo = new THREE.InstancedBufferGeometry();
-    instGeo.index = basePlane.index;
-    instGeo.setAttribute('position', basePlane.getAttribute('position'));
-    instGeo.setAttribute('uv', basePlane.getAttribute('uv'));
-    const four = new Set(['iUV', 'iShape', 'iFrom', 'iColor', 'iMeta']);
-    for (const [k, arr] of Object.entries(flower.attributes)) {
-      instGeo.setAttribute(k, new THREE.InstancedBufferAttribute(arr, four.has(k) ? 4 : 3));
-    }
-    instGeo.instanceCount = flower.count;
-
-    const mat = new THREE.ShaderMaterial({
-      uniforms,
-      vertexShader,
-      fragmentShader,
-      side: THREE.DoubleSide,
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending
-    });
-
-    const mesh = new THREE.Mesh(instGeo, mat);
-    mesh.frustumCulled = false;
-    scene.add(mesh);
-
-    let tl;
-    function playAnim() {
-      if (tl) tl.kill();
-      uniforms.uGrow.value = 0.08;
-      uniforms.uAssemble.value = 0;
-      uniforms.uBudScale.value = 0.2;
-      uniforms.uBloom.value = 0;
-      uniforms.uSway.value = 0;
-
-      tl = gsap.timeline({ defaults: { ease: 'sine.inOut' } })
-        .to(uniforms.uGrow, { value: 1, duration: 7 }, 0.3)
-        .to(uniforms.uBudScale, { value: 1, duration: 6 }, 1.2)
-        .to(uniforms.uAssemble, { value: 1, duration: 11 }, 2.2)
-        .to(uniforms.uBloom, { value: 1, duration: 7 }, 6.5)
-        .to(uniforms.uSway, { value: 1, duration: 3 }, 10);
-    }
-
-    playAnim();
-    statusEl.classList.add('hidden');
-
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'r' || e.key === 'R') playAnim();
-    });
-
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-
-    const clock = new THREE.Clock();
-    function animate() {
-      requestAnimationFrame(animate);
-      uniforms.uTime.value += Math.min(clock.getDelta(), 0.05);
-      controls.update();
-      renderer.render(scene, camera);
-    }
-    animate();
-  </script>
-</body>
-</html>
+          const asc = Number.isFinite
